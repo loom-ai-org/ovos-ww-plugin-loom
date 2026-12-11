@@ -39,6 +39,8 @@ class LoomWakeWordPlugin(HotWordEngine):
     threshold: probability for a detection (default: the head's default_threshold)
     hop_frames: score the window each N new 20 ms frames (default 4)
     trigger_level: consecutive scores over the threshold for a detection (default 1)
+    push_ms: audio to collect before each push to the featurizer (default 1000). Each push
+             runs the featurizer over its 2.44 s receptive field, so short pushes cost more CPU.
     """
 
     def __init__(self, key_phrase="hey mycroft", config=None):
@@ -52,28 +54,34 @@ class LoomWakeWordPlugin(HotWordEngine):
                                    self.config.get("featurizer_file", FEATURIZER_FILE))
         self.featurizer = loom.Model.from_file(str(featurizer), device="cpu")
         self.stream = self.featurizer.speech2embeddings.stream()
+        self.push_samples = int(self.config.get("push_ms", 1000)) * 16
+        self.pending = []
+        self.pending_samples = 0
         self.new_frames = 0
         self.hits = 0
         self.found = False
         self.last_score = 0.0
 
     def update(self, chunk: bytes):
-        audio = np.frombuffer(chunk, "<i2").astype(np.float32) / 32768.0
-        rows = self.stream.push(audio).rows
-        if not rows:
+        self.pending.append(np.frombuffer(chunk, "<i2"))
+        self.pending_samples += len(self.pending[-1])
+        if self.pending_samples < self.push_samples:
             return
-        self.head.push(rows)
-        self.new_frames += len(rows)
-        if self.new_frames < self.hop or not self.head.ready():
-            return
-        self.new_frames = 0
-        self.last_score = self.head.score()
-        self.hits = self.hits + 1 if self.last_score >= self.threshold else 0
-        if self.hits >= self.trigger_level:
-            LOG.debug(f"{self.key_phrase}: score {self.last_score:.3f}")
-            self.found = True
-            self.hits = 0
-            self.head.clear()
+        audio = np.concatenate(self.pending).astype(np.float32) / 32768.0
+        self.pending, self.pending_samples = [], 0
+        for row in self.stream.push(audio).rows:
+            self.head.push([row])
+            self.new_frames += 1
+            if self.new_frames < self.hop or not self.head.ready():
+                continue
+            self.new_frames = 0
+            self.last_score = self.head.score()
+            self.hits = self.hits + 1 if self.last_score >= self.threshold else 0
+            if self.hits >= self.trigger_level:
+                LOG.debug(f"{self.key_phrase}: score {self.last_score:.3f}")
+                self.found = True
+                self.hits = 0
+                self.head.clear()
 
     def found_wake_word(self, frame_data=None) -> bool:
         found, self.found = self.found, False
@@ -83,4 +91,5 @@ class LoomWakeWordPlugin(HotWordEngine):
         self.found = False
         self.hits = 0
         self.new_frames = 0
+        self.pending, self.pending_samples = [], 0
         self.head.clear()

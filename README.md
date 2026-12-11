@@ -23,6 +23,7 @@ An OVOS wake word plugin that runs on CPUs without onnxruntime, for example the 
 | `featurizer_file` | `wakehubert-tiny-f32.gguf` | The featurizer file |
 | `threshold` | the `default_threshold` of the head | The probability for a detection |
 | `hop_frames` | 4 | Score the window after this number of new 20 ms frames |
+| `push_ms` | 1000 | Audio to collect before each push to the featurizer. Each push runs the featurizer over its 2.44 s receptive field, so short pushes cost more CPU and long pushes add latency |
 | `trigger_level` | 1 | The number of scores in a sequence over the threshold for a detection |
 
 Use the `_streaming` heads. They are trained on streamed features, which loom gives.
