@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-ww-plugin-loom"
+version = "0.0.1a1"
+description = "OVOS wake word plugin: WakeHuBERT tiny on loom.cpp with wakeforge GRU heads, no onnxruntime"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "loom-py-rt[hub]>=1.0.0",
+    "numpy",
+    "ovos-plugin-manager>=0.0.26",
+    "ovos-utils>=0.0.38",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "onnxruntime"]
+
+[project.entry-points."opm.wake_word"]
+ovos-ww-plugin-loom = "ovos_ww_plugin_loom:LoomWakeWordPlugin"
+
+[tool.setuptools]
+packages = ["ovos_ww_plugin_loom"]
