@@ -35,3 +35,16 @@ Use the `_streaming` heads. They are trained on streamed features, which loom gi
 ## License
 
 MIT
+
+## Performance
+
+CPU time for each second of audio on a Raspberry Pi Zero W (ARMv6, 1 GHz), loom-py-rt 1.0.0, `wakehubert-tiny-f32.gguf`:
+
+| Work | CPU s per audio s |
+| :--- | :--- |
+| Featurizer, one call over a 10 s clip | 0.25 |
+| Featurizer stream, 1 s pushes | 0.75 |
+| Featurizer stream, 2 s pushes | 0.56 |
+| GRU head, one score of 75 frames | 0.118 s per score |
+
+Each stream push runs the featurizer over its 2.44 s receptive field. On this CPU the plugin does not run in real time together with a VAD. A Raspberry Pi Zero 2 W or faster is necessary.
