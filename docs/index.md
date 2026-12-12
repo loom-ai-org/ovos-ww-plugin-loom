@@ -28,7 +28,7 @@ The plugin loads the model once and runs one inference on silence. This warm-up 
 
 | Key | Default | Function |
 | :--- | :--- | :--- |
-| `model` | none | Path to a `.gguf` file. Required. |
+| `model` | the family default | Path to a `.gguf` file. Without it, the plugin downloads the default model of the family once, from a pinned Hugging Face revision, to `~/.cache/ovos-ww-plugin-loom/`. The Precise default is `OpenVoiceOS/precise-hey-mycroft-loom`. |
 | `family` | `"precise"` | Model family. `precise` is the only family. |
 | `hop_ms` | `200` | Audio that must arrive between two scores. One 1.5 s window takes about 140 ms on a Pi Zero W, so a hop below 150 ms does not keep up there. |
 | `device` | `"cpu"` | Device that loom uses. |
@@ -40,11 +40,11 @@ The plugin loads the model once and runs one inference on silence. This warm-up 
 The Precise trigger detector counts updates. In the original plugin, one update takes 50 ms. The plugin converts the counts to `hop_ms` updates, so the timing per second stays the same:
 
 ```
-updates_needed = max(1, round((trigger_level + 1) * 50 / hop_ms))
+updates_needed = max(2, round((trigger_level + 1) * 50 / hop_ms))
 lockout        = max(1, round(8 * 50 / hop_ms))
 ```
 
-The detector fires when the count of active updates exceeds `updates_needed - 1`. After a trigger it ignores the next `lockout` updates. With `hop_ms` at 50, the counts equal the original values (4 active updates, lockout 8). With the default `hop_ms` of 200, one active update fires the trigger, and the lockout is 2 updates (400 ms).
+The detector fires when the count of active updates exceeds `updates_needed - 1`. After a trigger it ignores the next `lockout` updates. With `hop_ms` at 50, the counts equal the original values (4 active updates, lockout 8). With the default `hop_ms` of 200, two active updates fire the trigger, and the lockout is 2 updates (400 ms). The minimum of 2 makes sure that one false score cannot fire the trigger.
 
 ## Model
 

@@ -128,10 +128,12 @@ def test_short_history_is_padded_with_silence(monkeypatch):
 
 
 def test_wake_word_found_once(monkeypatch):
-    ww, _, _ = make(monkeypatch, [0.0, 1 - 1e-9, 0.0], hop_ms=200)
+    ww, _, _ = make(monkeypatch, [0.0, 1 - 1e-9, 1 - 1e-9, 0.0], hop_ms=200)
     chunk = pcm([0] * 3200)  # 200 ms: one score per update
     ww.update(chunk)
     assert not ww.found_wake_word()
+    ww.update(chunk)
+    assert not ww.found_wake_word()  # one active hop is not enough
     ww.update(chunk)
     assert ww.found_wake_word()
     assert not ww.found_wake_word()
@@ -143,7 +145,7 @@ def test_behaviour_per_second_is_kept(monkeypatch):
     assert [plugin.per_hop(8, h) for h in (50, 100, 200, 400)] == [8, 4, 2, 1]
     for hop in (50, 200):
         fam = plugin.PreciseFamily({}, hop)
-        assert fam.trigger.trigger_level == (3 if hop == 50 else 0)
+        assert fam.trigger.trigger_level == (3 if hop == 50 else 1)  # at least 2 active hops
         assert fam.trigger.lockout == (8 if hop == 50 else 2)
 
 
@@ -178,6 +180,18 @@ def test_config(monkeypatch):
     assert ww.family.trigger.sensitivity == 0.7
     assert ww.family.trigger.trigger_level == 2  # (5 + 1) * 50 / 100 - 1
     with pytest.raises(ValueError):
-        plugin.LoomWakeWord("x", {})
-    with pytest.raises(ValueError):
         plugin.LoomWakeWord("x", {"model": "m.gguf", "family": "nope"})
+
+
+def test_default_model_is_downloaded_once(monkeypatch, tmp_path):
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
+    urls = []
+    def fake_get(url, dest):
+        urls.append(url)
+        open(dest, "wb").write(b"gguf")
+    monkeypatch.setattr(plugin.urllib.request, "urlretrieve", fake_get)
+    path = plugin.download_model("precise")
+    assert plugin.download_model("precise") == path
+    repo, rev, name = plugin.DEFAULT_MODELS["precise"]
+    assert urls == [f"https://huggingface.co/{repo}/resolve/{rev}/{name}"]
+    assert path.read_bytes() == b"gguf"

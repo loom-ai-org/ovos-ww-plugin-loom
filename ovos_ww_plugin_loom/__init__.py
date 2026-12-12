@@ -1,4 +1,7 @@
+import os
+import urllib.request
 from array import array
+from pathlib import Path
 from math import exp, log, pi, sqrt
 from typing import Any, Dict, Optional, Tuple
 
@@ -105,8 +108,10 @@ class PreciseFamily:
         # The original needs trigger_level + 1 active 50 ms updates, then locks out 8 updates.
         # The same durations in hop_ms updates keep the behaviour per second.
         self.decoder = ThresholdDecoder(self.decoder_mu_stds, self.decoder_center)
+        # At least 2 active updates, so one false score cannot trigger.
+        need = max(2, per_hop(trigger_level + 1, hop_ms))
         self.trigger = TriggerDetector(sensitivity=sensitivity,
-                                       trigger_level=per_hop(trigger_level + 1, hop_ms) - 1,
+                                       trigger_level=need - 1,
                                        lockout=per_hop(8, hop_ms))
 
     def score(self, model, samples: list) -> float:
@@ -119,6 +124,26 @@ class PreciseFamily:
 
 FAMILIES = {"precise": PreciseFamily}
 
+# Default model per family: Hugging Face repo, pinned revision, file name.
+DEFAULT_MODELS = {
+    "precise": ("OpenVoiceOS/precise-hey-mycroft-loom",
+                "61a595e342c4fe22f79e232a67f906abba478b03", "hey_mycroft.gguf"),
+}
+
+
+def download_model(family: str) -> Path:
+    """Download the default model of a family to the cache, once."""
+    repo, revision, name = DEFAULT_MODELS[family]
+    base = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
+    path = base / "ovos-ww-plugin-loom" / revision / name
+    if not path.is_file():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        url = f"https://huggingface.co/{repo}/resolve/{revision}/{name}"
+        partial = path.with_suffix(".part")
+        urllib.request.urlretrieve(url, partial)
+        partial.rename(path)
+    return path
+
 
 class LoomWakeWord(HotWordEngine):
     """Wake word detection with a loom model.
@@ -128,12 +153,10 @@ class LoomWakeWord(HotWordEngine):
 
     def __init__(self, key_phrase="hey mycroft", config: Optional[Dict[str, Any]] = None):
         super().__init__(key_phrase, config)
-        path = self.config.get("model")
-        if not path:
-            raise ValueError("config key 'model' (path to a .gguf file) is required")
         family = self.config.get("family", "precise")
         if family not in FAMILIES:
             raise ValueError(f"unknown family {family!r}, expected one of {sorted(FAMILIES)}")
+        path = self.config.get("model") or download_model(family)
         self.hop_ms = int(self.config.get("hop_ms", 200))
         self.hop_samples = SAMPLE_RATE * self.hop_ms // 1000
         self.family = FAMILIES[family](self.config, self.hop_ms)
