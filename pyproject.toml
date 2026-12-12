@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-ww-plugin-loom"
+dynamic = ["version"]
+description = "Wake word detection on the loom runtime, as an OpenVoiceOS wake word plugin"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
+requires-python = ">=3.10"
+keywords = ["wake-word", "hotword", "precise", "loom", "ovos", "openvoiceos", "plugin"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "ovos-plugin-manager>=2.1.0",
+    "loom-py-rt>=1.0.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/loom-ai-org/ovos-ww-plugin-loom"
+Repository = "https://github.com/loom-ai-org/ovos-ww-plugin-loom"
+
+[project.entry-points."opm.wake_word"]
+"ovos-ww-plugin-loom" = "ovos_ww_plugin_loom:LoomWakeWord"
+
+[tool.setuptools.packages.find]
+include = ["ovos_ww_plugin_loom*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "ovos_ww_plugin_loom.version.__version__" }
