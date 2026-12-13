@@ -1,6 +1,6 @@
 # ovos-ww-plugin-loom
 
-An OpenVoiceOS wake word plugin. It runs wake word models on the [loom](https://github.com/loom-ai-org/loom-py) runtime. The first supported family is Mycroft Precise-lite.
+An OpenVoiceOS wake word plugin. It runs wake word models on the [loom](https://github.com/loom-ai-org/loom-py) runtime. It supports the Mycroft Precise, microWakeWord and openWakeWord model families.
 
 ## Install
 
