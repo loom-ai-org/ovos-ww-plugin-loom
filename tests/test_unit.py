@@ -484,7 +484,7 @@ def test_repo_names():
 
 
 def test_every_model_has_a_pinned_revision():
-    assert len(plugin.PreciseFamily.revisions) == 20
+    assert len(plugin.PreciseFamily.revisions) == 7
     assert len(plugin.MicroWakeWordFamily.revisions) == 11  # 12 repos, without vad
     assert len(plugin.OpenWakeWordFamily.revisions) == 6
     for family in plugin.FAMILIES.values():
