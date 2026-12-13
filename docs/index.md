@@ -85,7 +85,7 @@ An openWakeWord model uses three graphs and works on 1280 new samples (80 ms) at
 2. The embedding graph (`oww_embedding_76x32.gguf`) takes the last 76 mel frames and returns 96 values. The plugin calls it once for each chunk.
 3. The classifier (`<name>.gguf`) takes the last T embeddings. T comes from the input size of the classifier: 16 for most models, 22 for `weather` and 34 for `timer`. It returns class probabilities.
 
-The wake score is `p(wake)`. The `timer` model has 7 classes and the class `none` first, so its wake score is `1 - p(none)`. The `hey_jarvis` model has a verifier (`hey_jarvis_verifier.gguf`). When the primary score is 0.5 or more, the verifier scores the same input and its score replaces the primary score.
+The wake score is `p(wake)`. The `timer` model has 7 classes and the class `none` first, so its wake score is the highest probability of the other 6 classes, as openWakeWord scores each class on its own. The `hey_jarvis` model has a verifier (`hey_jarvis_verifier.gguf`). When the primary score is 0.5 or more, the verifier scores the same input and its score replaces the primary score.
 
 The plugin fires when the score is at least `threshold`. `hop_ms` sets how many chunks pass between two scores. The mel and embedding graphs run for every chunk.
 

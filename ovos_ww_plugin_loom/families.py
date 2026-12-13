@@ -228,8 +228,8 @@ class OpenWakeWordFamily:
     through the mel graph once: 8 frames of 32 values. The last 76 mel frames
     go through the embedding graph: 96 values per 8 new frames. The classifier
     scores the last T embeddings, with T from its input size. A model with more
-    than two classes has the class `none` first, so its wake score is
-    1 - p(none). The hey_jarvis model has a verifier that rescores a primary
+    than two classes has the class `none` first, so its wake score is the
+    highest probability of the other classes. The hey_jarvis model has a verifier that rescores a primary
     score of 0.5 or more.
     """
 
@@ -269,7 +269,7 @@ class OpenWakeWordFamily:
         probabilities = self.classifier.speech2class.infer(features).probabilities[0]
         if self.verifier and probabilities[1] >= 0.5:
             probabilities = self.verifier.speech2class.infer(features).probabilities[0]
-        return 1.0 - probabilities[0] if len(probabilities) > 2 else probabilities[1]
+        return max(probabilities[1:])  # the strongest non-background class, as openWakeWord reports each class
 
     def feed(self, samples: array) -> List[Tuple[float, bool]]:
         results = []

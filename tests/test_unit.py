@@ -440,9 +440,10 @@ def test_oww_scores_and_triggers_at_the_threshold(monkeypatch):
     assert ww.family.feed(array("h", bytes(2 * 1280))) == [(0.4, True)]
 
 
-def test_oww_multiclass_wake_score_is_one_minus_none(monkeypatch):
-    ww, _, _, _ = oww(monkeypatch, [[0.25, 0.5, 0.25]], name="timer")
-    assert ww.family.feed(array("h", bytes(2 * 1280))) == [(0.75, True)]
+def test_oww_multiclass_wake_score_is_the_strongest_class(monkeypatch):
+    # 1 - p(none) is 0.6 here and would fire; no single class reaches 0.5.
+    ww, _, _, _ = oww(monkeypatch, [[0.4, 0.3, 0.3], [0.2, 0.7, 0.1]], name="timer")
+    assert ww.family.feed(array("h", bytes(2 * 1280 * 2))) == [(0.3, False), (0.7, True)]
 
 
 def test_oww_verifier_rescores_high_primary_scores(monkeypatch):

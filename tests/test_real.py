@@ -103,7 +103,7 @@ def oww_reference(models, samples, embeddings):
                 p = clf.speech2class.infer(feats[-embeddings * 96:]).probabilities[0]
                 if verifier and p[1] >= 0.5:
                     p = verifier.speech2class.infer(feats[-embeddings * 96:]).probabilities[0]
-                scores.append(1 - p[0] if len(p) > 2 else p[1])
+                scores.append(max(p[1:]))
     return scores
 
 
