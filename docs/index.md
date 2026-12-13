@@ -28,9 +28,10 @@ The plugin loads the model once and runs one inference on silence. This warm-up 
 
 | Key | Default | Function |
 | :--- | :--- | :--- |
-| `model` | the family default | Path to a `.gguf` file. Without it, the plugin downloads the default model of the family once, from a pinned Hugging Face revision, to `~/.cache/ovos-ww-plugin-loom/`. The Precise default is `OpenVoiceOS/precise-hey-mycroft-loom`. |
+| `frame_model` | the family default | Path to the frame `.gguf` file: 1600 samples in, 13 MFCC values out. Without it, the plugin downloads the default file once, from a pinned Hugging Face revision, to `~/.cache/ovos-ww-plugin-loom/`. The Precise default is `OpenVoiceOS/precise-hey-mycroft-loom`. |
+| `classifier_model` | the family default | Path to the classifier `.gguf` file: the last 29 frames in, the wake score out. The download works as for `frame_model`. |
 | `family` | `"precise"` | Model family. `precise` is the only family. |
-| `hop_ms` | `200` | Audio that must arrive between two scores. One 1.5 s window takes about 140 ms on a Pi Zero W, so a hop below 150 ms does not keep up there. |
+| `hop_ms` | `200` | Audio that must arrive between two scores, rounded to a multiple of 50 ms. Each 50 ms of audio costs one frame call, about 9 ms on a Pi Zero W. One score costs about 6 ms. |
 | `device` | `"cpu"` | Device that loom uses. |
 | `sensitivity` | `0.5` | A score above `1 - sensitivity` counts as active. |
 | `trigger_level` | `3` | Active updates needed, counted at 50 ms steps. See below. |
