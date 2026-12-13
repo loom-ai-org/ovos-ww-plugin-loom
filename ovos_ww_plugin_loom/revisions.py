@@ -9,24 +9,11 @@ ORG = "OpenVoiceOS-Model-Exports"
 # Precise: name -> revision
 PRECISE = {
     "android": "6848c1b97bbf065c04e1005053a2fca42cb2223b",
-    "athena-en-0.3.0-20190801-eltocino": "56a007ef8fa0af9681f1d8e8679169c230e871c7",
-    "christopher": "42ef305c05956f27a2906c4c8e776bcbf97f604e",
-    "computer": "d378160767190f91868b010cde5f10b185ae174a",
     "cough_cv": "f4c26df629bfb7c7b355608a20a8f6f951c2182c",
-    "eyordenador-es-0.2.0-20190815-eltocino": "eb88dfffd75a9a3b89b8970b1237bb6bcb4ac369",
-    "eyordenador-es-0.3.0-20190815-eltocino": "98bb7cf64b3ed6ea4b91aa5318704f0cbb6a60eb",
-    "hey_chatterbox": "f4352ee25a90f25e310250b692c2c98706e5a29d",
-    "hey_firefox": "1e70d7c8acca1fbc19140a49e39d1c2f64b33ce6",
-    "hey_k9": "e12b618bd35ae0849b8f736583292646a1737a28",
-    "hey_kit": "9df3f04d709aeb86b69a868a5a3401885c0f8643",
-    "hey_moxie": "8e0c07ff187ec7fb60f46a22efcce4ce929d6f2a",
     "hey_mycroft": "e7012006bc5f35fdc75aafca94b7f93da744ef50",
     "hey_mycroft_mk1": "fce85b5c0af60aae19e91daf78f8230b22129ae9",
     "hey_robin": "735bf354eeab519c70b06224b21fb75eb653f3f3",
-    "hey_scout": "15389afbb2a40a462f865f84973617111ab632ca",
-    "jarvis": "567cf0a74e32fbaa4786d3f8210786e61e27bcf3",
     "marvin": "7916e5fc85552542d4f2b323d925804db28cbfdd",
-    "o_sauro": "1318eca81c8e7eaec8ad2e197211ededd89f7563",
     "sheila": "0f640418b0247c55a217035552fc646481e3875f",
 }
 

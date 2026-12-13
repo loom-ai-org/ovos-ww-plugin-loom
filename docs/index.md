@@ -46,7 +46,7 @@ The plugin downloads each file once, from a pinned revision (`revisions.py`), to
 
 | Family | Models |
 | :--- | :--- |
-| Precise | `android`, `athena-en-0.3.0-20190801-eltocino`, `christopher`, `computer`, `cough_cv`, `eyordenador-es-0.2.0-20190815-eltocino`, `eyordenador-es-0.3.0-20190815-eltocino`, `hey_chatterbox`, `hey_firefox`, `hey_k9`, `hey_kit`, `hey_moxie`, `hey_mycroft`, `hey_mycroft_mk1`, `hey_robin`, `hey_scout`, `jarvis`, `marvin`, `o_sauro`, `sheila` |
+| Precise | `android`, `cough_cv`, `hey_mycroft`, `hey_mycroft_mk1`, `hey_robin`, `marvin`, `sheila` |
 | microWakeWord | `alexa`, `alexa_v1`, `choo_choo_homie`, `hey_home_assistant`, `hey_jarvis`, `hey_jarvis_v1`, `hey_mycroft`, `hey_peppa_pig`, `okay_computer`, `okay_nabu`, `okay_nabu_v1` |
 | openWakeWord | `alexa`, `hey_jarvis`, `hey_mycroft`, `hey_rhasspy`, `timer`, `weather` |
 
