@@ -1,7 +1,8 @@
 import os
+import urllib.parse
 import urllib.request
 from array import array
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Optional
 
 from ovos_plugin_manager.templates.hotwords import HotWordEngine
@@ -47,6 +48,9 @@ class LoomWakeWord(HotWordEngine):
             raise ValueError(f"unknown family {family!r}, expected one of {sorted(FAMILIES)}")
         family = FAMILIES[family]
         name = self.config.get("model", family.default_model)
+        if "/" in name:
+            # mycroft.conf can carry a URL or path of another plugin, e.g. .../hey_mycroft.onnx
+            name = PurePosixPath(urllib.parse.urlparse(name).path).stem
         paths = []
         for key, file_name in family.files(name):
             path = self.config.get(key)

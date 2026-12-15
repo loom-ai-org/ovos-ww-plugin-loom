@@ -539,6 +539,20 @@ def test_downloads_follow_family_model_and_revision(monkeypatch, tmp_path):
     assert urls[0].endswith(f"microwakeword-okay-nabu-loom/resolve/{sha}/okay_nabu.gguf")
 
 
+def test_model_url_from_another_plugin_selects_the_model_by_name(monkeypatch, tmp_path):
+    # the OVOS default hotword config gives the precise-lite model URL
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
+    urls = []
+    monkeypatch.setattr(plugin.urllib.request, "urlretrieve",
+                        lambda url, dest: urls.append(url) or open(dest, "wb").write(b"x"))
+    install_files(monkeypatch, {"precise_frame.gguf": FakeFrameModel(),
+                                "hey_mycroft_classifier.gguf": FakeClassifier([])})
+    url = "https://github.com/OpenVoiceOS/precise-lite-models/raw/master/wakewords/en/hey_mycroft.onnx"
+    plugin.LoomWakeWord("hey mycroft", {"family": "precise", "model": url})
+    assert urls[1].endswith("/precise-hey-mycroft-loom/resolve/"
+                            f"{plugin.PreciseFamily.revisions['hey_mycroft']}/hey_mycroft_classifier.gguf")
+
+
 def test_unknown_family_and_model(monkeypatch):
     with pytest.raises(ValueError, match="unknown family"):
         plugin.LoomWakeWord("x", {"family": "nope"})
