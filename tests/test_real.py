@@ -51,7 +51,7 @@ def test_precise_matches_the_full_window_graph():
     full = load(family, "hey_mycroft", "hey_mycroft_fullwindow.gguf")
     decoder = plugin.ThresholdDecoder(family.decoder_mu_stds, family.decoder_center)
     ww = plugin.LoomWakeWord("x", {"family": "precise", "model": "hey_mycroft", "hop_ms": 50})
-    samples = clip("hey_mycroft_espeak")
+    samples = clip("hey_mycroft")
     out = stream(ww, samples)
     assert len(out) == len(samples) // 800
     for i, (score, _) in enumerate(out):

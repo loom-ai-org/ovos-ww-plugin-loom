@@ -1,20 +1,18 @@
 import os
+import shutil
+import tempfile
 import urllib.parse
 import urllib.request
 from array import array
 from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Optional
 
+import loom
 from ovos_plugin_manager.templates.hotwords import HotWordEngine
 
 from ovos_ww_plugin_loom.families import (FAMILIES, MicroWakeWordFamily, OpenWakeWordFamily,  # noqa: F401
                                           PreciseFamily, ThresholdDecoder, TriggerDetector, per_hop)
 from ovos_ww_plugin_loom.revisions import ORG
-
-try:
-    import loom
-except ImportError:  # the tests run with a fake model
-    loom = None
 
 
 def repo_name(family, name: str) -> str:
@@ -29,10 +27,30 @@ def download_model(repo: str, revision: str, name: str) -> Path:
     if not path.is_file():
         path.parent.mkdir(parents=True, exist_ok=True)
         url = f"https://huggingface.co/{ORG}/{repo}/resolve/{revision}/{name}"
-        partial = path.with_suffix(".part")
-        urllib.request.urlretrieve(url, partial)
-        partial.rename(path)
+        with tempfile.TemporaryDirectory(dir=path.parent) as partial:  # two processes can download at once
+            with urllib.request.urlopen(url, timeout=60) as response, open(f"{partial}/{name}", "wb") as out:
+                shutil.copyfileobj(response, out)
+            os.replace(f"{partial}/{name}", path)
     return path
+
+
+def load_model(path, device: str, threads: int):
+    """Load a model that computes on `threads` CPU threads.
+
+    loom reads LOOM_N_THREADS when it opens a model and keeps the value for that model,
+    so the other loom models of the process keep their own count. Its default is every
+    core. These graphs take less than a millisecond, and threads that wait for a busy
+    core make them slower than real time.
+    """
+    previous = os.environ.get("LOOM_N_THREADS")
+    os.environ["LOOM_N_THREADS"] = str(threads)
+    try:
+        return loom.Model.from_file(str(path), device)
+    finally:
+        if previous is None:
+            del os.environ["LOOM_N_THREADS"]
+        else:
+            os.environ["LOOM_N_THREADS"] = previous
 
 
 class LoomWakeWord(HotWordEngine):
@@ -47,7 +65,8 @@ class LoomWakeWord(HotWordEngine):
         if family not in FAMILIES:
             raise ValueError(f"unknown family {family!r}, expected one of {sorted(FAMILIES)}")
         family = FAMILIES[family]
-        name = self.config.get("model", family.default_model)
+        model_file = self.config.get("model_file")  # a local microWakeWord file names its own model
+        name = self.config.get("model") or (Path(model_file).stem if model_file else family.default_model)
         if "/" in name:
             # mycroft.conf can carry a URL or path of another plugin, e.g. .../hey_mycroft.onnx
             name = PurePosixPath(urllib.parse.urlparse(name).path).stem
@@ -62,7 +81,8 @@ class LoomWakeWord(HotWordEngine):
                 path = download_model(repo_name(family, name), revision, file_name)
             paths.append(path)
         device = self.config.get("device", "cpu")
-        models = [loom.Model.from_file(str(path), device) for path in paths]
+        threads = int(self.config.get("threads", 1))
+        models = [load_model(path, device, threads) for path in paths]
         hop_ms = int(self.config.get("hop_ms", family.default_hop_ms))
         self.family = family(name, models, self.config, hop_ms)
         self.trigger_flag = False

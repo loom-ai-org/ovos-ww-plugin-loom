@@ -1,3 +1,5 @@
+import io
+import os
 import random
 import struct
 from array import array
@@ -72,6 +74,18 @@ def install_files(monkeypatch, models):
 
     monkeypatch.setattr(plugin, "loom", SimpleNamespace(Model=SimpleNamespace(from_file=from_file)))
     return calls
+
+
+def fake_hub(monkeypatch):
+    """Answer each download with b"gguf" and return the list of requested URLs."""
+    urls = []
+
+    def urlopen(url, timeout):
+        urls.append(url)
+        return io.BytesIO(b"gguf")
+
+    monkeypatch.setattr(plugin.urllib.request, "urlopen", urlopen)
+    return urls
 
 
 def probe_error(size):
@@ -207,6 +221,14 @@ def TRIGGER_FAMILY(hop):
     return plugin.PreciseFamily("x", [frame, clf], {}, hop)
 
 
+@pytest.mark.parametrize("hop_ms,hop_frames,need,lockout", [(10, 1, 4, 8), (25, 1, 4, 8), (50, 1, 4, 8),
+                                                            (120, 2, 2, 4), (200, 4, 2, 2)])
+def test_trigger_counts_follow_the_rounded_hop(monkeypatch, hop_ms, hop_frames, need, lockout):
+    family = precise(monkeypatch, hop_ms=hop_ms)[0].family
+    assert family.hop_frames == hop_frames
+    assert (family.trigger.trigger_level + 1, family.trigger.lockout) == (need, lockout)
+
+
 def test_hop_50_matches_original_flow(monkeypatch):
     rng = random.Random(3)
     raws = [rng.choice([0.0001, 0.001, 0.99, 0.999999]) for _ in range(300)]
@@ -324,6 +346,21 @@ def test_micro_hop_scales_the_average(monkeypatch):
     # a hop longer than the original window keeps one score
     ww, _, _ = micro(monkeypatch, hop_ms=400)
     assert ww.family.average == 1 and ww.family.hop == 480 * 13  # round(400 / 30) = 13 steps
+
+
+def test_micro_hop_is_at_most_one_window(monkeypatch):
+    ww, _, _ = micro(monkeypatch, hop_ms=2000)  # 32000 samples; the window has 20000
+    assert ww.family.hop == 480 * 41  # the whole steps that fit in the window
+    assert len(ww.family.feed(array("h", bytes(2 * 480 * 41 * 3)))) == 3
+
+
+def test_micro_local_file_needs_its_parameters(monkeypatch):
+    install_files(monkeypatch, {"my_word.gguf": FakeMicro()})
+    config = {"family": "microwakeword", "model_file": "/m/my_word.gguf"}
+    with pytest.raises(ValueError, match="'my_word' needs the settings step_ms, sliding_window and threshold"):
+        plugin.LoomWakeWord("x", config)
+    ww = plugin.LoomWakeWord("x", {**config, "step_ms": 20, "sliding_window": 8, "threshold": 0.7, "hop_ms": 40})
+    assert (ww.family.hop, ww.family.average, ww.family.threshold) == (640, 4, 0.7)
 
 
 def test_micro_found_once_then_cleared(monkeypatch):
@@ -504,13 +541,7 @@ def test_family_files():
 
 def test_default_models_are_downloaded_once(monkeypatch, tmp_path):
     monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
-    urls = []
-
-    def fake_get(url, dest):
-        urls.append(url)
-        open(dest, "wb").write(b"gguf")
-
-    monkeypatch.setattr(plugin.urllib.request, "urlretrieve", fake_get)
+    urls = fake_hub(monkeypatch)
     for _ in range(2):
         models = {"precise_frame.gguf": FakeFrameModel(), "hey_mycroft_classifier.gguf": FakeClassifier([])}
         calls = install_files(monkeypatch, models)
@@ -520,14 +551,13 @@ def test_default_models_are_downloaded_once(monkeypatch, tmp_path):
     assert urls == [f"{base}/precise_frame.gguf", f"{base}/hey_mycroft_classifier.gguf"]
     cache = tmp_path / "ovos-ww-plugin-loom" / "precise-hey-mycroft-loom" / sha
     assert (cache / "precise_frame.gguf").read_bytes() == b"gguf"
+    assert sorted(f.name for f in cache.iterdir()) == ["hey_mycroft_classifier.gguf", "precise_frame.gguf"]
     assert calls == [("precise_frame.gguf", "cpu"), ("hey_mycroft_classifier.gguf", "cpu")]
 
 
 def test_downloads_follow_family_model_and_revision(monkeypatch, tmp_path):
     monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
-    urls = []
-    monkeypatch.setattr(plugin.urllib.request, "urlretrieve",
-                        lambda url, dest: urls.append(url) or open(dest, "wb").write(b"x"))
+    urls = fake_hub(monkeypatch)
     install_files(monkeypatch, {"okay_nabu_v1.gguf": FakeMicro()})
     plugin.LoomWakeWord("x", {"family": "microwakeword", "model": "okay_nabu_v1", "revision": "abc"})
     assert urls == ["https://huggingface.co/OpenVoiceOS-Model-Exports/microwakeword-okay-nabu-v1-loom"
@@ -542,9 +572,7 @@ def test_downloads_follow_family_model_and_revision(monkeypatch, tmp_path):
 def test_model_url_from_another_plugin_selects_the_model_by_name(monkeypatch, tmp_path):
     # the OVOS default hotword config gives the precise-lite model URL
     monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
-    urls = []
-    monkeypatch.setattr(plugin.urllib.request, "urlretrieve",
-                        lambda url, dest: urls.append(url) or open(dest, "wb").write(b"x"))
+    urls = fake_hub(monkeypatch)
     install_files(monkeypatch, {"precise_frame.gguf": FakeFrameModel(),
                                 "hey_mycroft_classifier.gguf": FakeClassifier([])})
     url = "https://github.com/OpenVoiceOS/precise-lite-models/raw/master/wakewords/en/hey_mycroft.onnx"
@@ -558,3 +586,23 @@ def test_unknown_family_and_model(monkeypatch):
         plugin.LoomWakeWord("x", {"family": "nope"})
     with pytest.raises(ValueError, match="unknown openwakeword model"):
         plugin.LoomWakeWord("x", {"family": "openwakeword", "model": "nope"})
+
+
+@pytest.mark.parametrize("before", [None, "6"])
+@pytest.mark.parametrize("config,expected", [({}, "1"), ({"threads": 2}, "2")])
+def test_threads_apply_to_the_models_of_the_plugin_only(monkeypatch, before, config, expected):
+    if before is None:
+        monkeypatch.delenv("LOOM_N_THREADS", raising=False)
+    else:
+        monkeypatch.setenv("LOOM_N_THREADS", before)
+    seen = []
+    models = {"frame.gguf": FakeFrameModel(), "clf.gguf": FakeClassifier([])}
+
+    def from_file(path, device):
+        seen.append(os.environ["LOOM_N_THREADS"])
+        return models[path]
+
+    monkeypatch.setattr(plugin, "loom", SimpleNamespace(Model=SimpleNamespace(from_file=from_file)))
+    plugin.LoomWakeWord("x", {"frame_model": "frame.gguf", "classifier_model": "clf.gguf", **config})
+    assert seen == [expected] * 2
+    assert os.environ.get("LOOM_N_THREADS") == before

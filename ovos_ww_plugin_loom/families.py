@@ -7,7 +7,7 @@ from typing import Any, Dict, List, Tuple
 from ovos_ww_plugin_loom import revisions
 
 SAMPLE_RATE = 16000
-CHUNK_MS = 50  # chunk rate that the Precise trigger counts assume
+CHUNK_MS = 50  # length of one step of `trigger_level` and of the Precise lockout
 
 
 class ThresholdDecoder:
@@ -125,8 +125,9 @@ class PreciseFamily:
         self.hop_frames = max(1, round(SAMPLE_RATE * hop_ms / 1000 / self.frame_hop))
         sensitivity = float(config.get("sensitivity", 0.5))
         trigger_level = int(config.get("trigger_level", 3))
-        # The original needs trigger_level + 1 active 50 ms updates, then locks out 8 updates.
-        # The same durations in hop_ms updates keep the behaviour per second.
+        # trigger_level + 1 active steps of 50 ms fire the trigger, and the lockout is 8 steps.
+        # Both are durations, so the counts follow the real hop: hop_ms rounded to whole frames.
+        hop_ms = self.hop_frames * CHUNK_MS
         self.decoder = ThresholdDecoder(self.decoder_mu_stds, self.decoder_center)
         # At least 2 active updates, so one false score cannot trigger.
         need = max(2, per_hop(trigger_level + 1, hop_ms))
@@ -193,11 +194,17 @@ class MicroWakeWordFamily:
 
     def __init__(self, name: str, models: list, config: Dict[str, Any], hop_ms: int):
         (self.model,) = models
-        _, step_ms, cutoff, window = revisions.MICROWAKEWORD[name]
+        _, step_ms, cutoff, window = revisions.MICROWAKEWORD.get(name, (None,) * 4)
+        step_ms = config.get("step_ms", step_ms)
+        window = config.get("sliding_window", window)
+        cutoff = config.get("threshold", cutoff)
+        if None in (step_ms, window, cutoff):
+            raise ValueError(f"the microWakeWord file {name!r} needs the settings step_ms, sliding_window and threshold")
         self.window = input_size(self.model)
-        steps = max(1, round(hop_ms / step_ms))
-        self.hop = steps * step_ms * SAMPLE_RATE // 1000
-        self.threshold = float(config.get("threshold", cutoff))
+        step = step_ms * SAMPLE_RATE // 1000
+        steps = min(max(1, round(hop_ms / step_ms)), self.window // step)  # no gap between two windows
+        self.hop = steps * step
+        self.threshold = float(cutoff)
         self.average = max(1, round(window / steps))
         self.model.speech2class.infer([0.0] * self.window)  # warm-up
         self.clear()
