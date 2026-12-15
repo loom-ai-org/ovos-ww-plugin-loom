@@ -1,0 +1,341 @@
+{
+ "chunk_samples": {
+  "precise": 2048,
+  "microwakeword": 1280,
+  "openwakeword": 1280
+ },
+ "rows": [
+  {
+   "family": "precise",
+   "model": "hey_mycroft",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 39,
+    "original": 32
+   },
+   "recordings": {
+    "clips": 300,
+    "loom": 140,
+    "original": 135
+   },
+   "negative": {
+    "minutes": 29.5,
+    "loom": 6,
+    "original": 2
+   }
+  },
+  {
+   "family": "precise",
+   "model": "hey_mycroft",
+   "setting": "trigger_level=10",
+   "synthetic": {
+    "clips": 60,
+    "loom": 28,
+    "original": 32
+   },
+   "recordings": {
+    "clips": 300,
+    "loom": 131,
+    "original": 135
+   },
+   "negative": {
+    "minutes": 29.5,
+    "loom": 1,
+    "original": 2
+   }
+  },
+  {
+   "family": "microwakeword",
+   "model": "alexa",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 36,
+    "original": 35
+   },
+   "recordings": {
+    "clips": 104,
+    "loom": 101,
+    "original": 102
+   },
+   "negative": {
+    "minutes": 29.5,
+    "loom": 0,
+    "original": 1
+   }
+  },
+  {
+   "family": "microwakeword",
+   "model": "alexa_v1",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 34,
+    "original": 34
+   },
+   "recordings": {
+    "clips": 104,
+    "loom": 96,
+    "original": 95
+   },
+   "negative": {
+    "minutes": 29.5,
+    "loom": 1,
+    "original": 0
+   }
+  },
+  {
+   "family": "microwakeword",
+   "model": "choo_choo_homie",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 57,
+    "original": 57
+   },
+   "recordings": null,
+   "negative": {
+    "minutes": 29.5,
+    "loom": 4,
+    "original": 4
+   }
+  },
+  {
+   "family": "microwakeword",
+   "model": "hey_home_assistant",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 55,
+    "original": 56
+   },
+   "recordings": null,
+   "negative": {
+    "minutes": 29.5,
+    "loom": 0,
+    "original": 0
+   }
+  },
+  {
+   "family": "microwakeword",
+   "model": "hey_jarvis",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 55,
+    "original": 55
+   },
+   "recordings": null,
+   "negative": {
+    "minutes": 29.5,
+    "loom": 1,
+    "original": 0
+   }
+  },
+  {
+   "family": "microwakeword",
+   "model": "hey_jarvis_v1",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 59,
+    "original": 58
+   },
+   "recordings": null,
+   "negative": {
+    "minutes": 29.5,
+    "loom": 2,
+    "original": 2
+   }
+  },
+  {
+   "family": "microwakeword",
+   "model": "hey_mycroft",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 50,
+    "original": 54
+   },
+   "recordings": {
+    "clips": 300,
+    "loom": 176,
+    "original": 176
+   },
+   "negative": {
+    "minutes": 29.5,
+    "loom": 3,
+    "original": 3
+   }
+  },
+  {
+   "family": "microwakeword",
+   "model": "hey_peppa_pig",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 48,
+    "original": 49
+   },
+   "recordings": null,
+   "negative": {
+    "minutes": 29.5,
+    "loom": 3,
+    "original": 0
+   }
+  },
+  {
+   "family": "microwakeword",
+   "model": "okay_computer",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 42,
+    "original": 42
+   },
+   "recordings": null,
+   "negative": {
+    "minutes": 29.5,
+    "loom": 0,
+    "original": 0
+   }
+  },
+  {
+   "family": "microwakeword",
+   "model": "okay_nabu",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 29,
+    "original": 32
+   },
+   "recordings": null,
+   "negative": {
+    "minutes": 29.5,
+    "loom": 0,
+    "original": 0
+   }
+  },
+  {
+   "family": "microwakeword",
+   "model": "okay_nabu_v1",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 50,
+    "original": 51
+   },
+   "recordings": null,
+   "negative": {
+    "minutes": 29.5,
+    "loom": 0,
+    "original": 0
+   }
+  },
+  {
+   "family": "openwakeword",
+   "model": "alexa",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 57,
+    "original": 57
+   },
+   "recordings": {
+    "clips": 104,
+    "loom": 100,
+    "original": 100
+   },
+   "negative": {
+    "minutes": 29.5,
+    "loom": 2,
+    "original": 2
+   }
+  },
+  {
+   "family": "openwakeword",
+   "model": "hey_jarvis",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 57,
+    "original": 57
+   },
+   "recordings": null,
+   "negative": {
+    "minutes": 29.5,
+    "loom": 0,
+    "original": 0
+   }
+  },
+  {
+   "family": "openwakeword",
+   "model": "hey_mycroft",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 50,
+    "original": 50
+   },
+   "recordings": {
+    "clips": 300,
+    "loom": 127,
+    "original": 127
+   },
+   "negative": {
+    "minutes": 29.5,
+    "loom": 0,
+    "original": 0
+   }
+  },
+  {
+   "family": "openwakeword",
+   "model": "hey_rhasspy",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 36,
+    "original": 36
+   },
+   "recordings": null,
+   "negative": {
+    "minutes": 29.5,
+    "loom": 0,
+    "original": 0
+   }
+  },
+  {
+   "family": "openwakeword",
+   "model": "timer",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 60,
+    "original": 60
+   },
+   "recordings": null,
+   "negative": {
+    "minutes": 29.5,
+    "loom": 2,
+    "original": 2
+   }
+  },
+  {
+   "family": "openwakeword",
+   "model": "weather",
+   "setting": "",
+   "synthetic": {
+    "clips": 60,
+    "loom": 59,
+    "original": 59
+   },
+   "recordings": null,
+   "negative": {
+    "minutes": 29.5,
+    "loom": 1,
+    "original": 1
+   }
+  }
+ ]
+}

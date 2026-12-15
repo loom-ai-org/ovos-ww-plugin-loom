@@ -1,0 +1,188 @@
+{
+ "machine": "Raspberry Pi 4 Model B Rev 1.4",
+ "arch": "aarch64",
+ "python": "3.13.5",
+ "loom-py-rt": "1.0.0",
+ "rows": [
+  {
+   "family": "precise",
+   "model": "hey_mycroft",
+   "hop_ms": 50,
+   "threads": 1,
+   "busy_core": false,
+   "cpu_percent": 4.4,
+   "wall_percent": 4.4
+  },
+  {
+   "family": "precise",
+   "model": "hey_mycroft",
+   "hop_ms": 100,
+   "threads": 1,
+   "busy_core": false,
+   "cpu_percent": 3.7,
+   "wall_percent": 3.7
+  },
+  {
+   "family": "precise",
+   "model": "hey_mycroft",
+   "hop_ms": 200,
+   "threads": 1,
+   "busy_core": false,
+   "cpu_percent": 3.7,
+   "wall_percent": 3.7
+  },
+  {
+   "family": "precise",
+   "model": "hey_mycroft",
+   "hop_ms": 400,
+   "threads": 1,
+   "busy_core": false,
+   "cpu_percent": 3.3,
+   "wall_percent": 3.3
+  },
+  {
+   "family": "microwakeword",
+   "model": "okay_nabu",
+   "hop_ms": 30,
+   "threads": 1,
+   "busy_core": false,
+   "cpu_percent": 81.3,
+   "wall_percent": 81.7
+  },
+  {
+   "family": "microwakeword",
+   "model": "okay_nabu",
+   "hop_ms": 60,
+   "threads": 1,
+   "busy_core": false,
+   "cpu_percent": 41.4,
+   "wall_percent": 41.6
+  },
+  {
+   "family": "microwakeword",
+   "model": "okay_nabu",
+   "hop_ms": 90,
+   "threads": 1,
+   "busy_core": false,
+   "cpu_percent": 28.2,
+   "wall_percent": 28.4
+  },
+  {
+   "family": "microwakeword",
+   "model": "okay_nabu",
+   "hop_ms": 180,
+   "threads": 1,
+   "busy_core": false,
+   "cpu_percent": 13.8,
+   "wall_percent": 13.9
+  },
+  {
+   "family": "openwakeword",
+   "model": "alexa",
+   "hop_ms": 80,
+   "threads": 1,
+   "busy_core": false,
+   "cpu_percent": 33.0,
+   "wall_percent": 33.2
+  },
+  {
+   "family": "openwakeword",
+   "model": "alexa",
+   "hop_ms": 160,
+   "threads": 1,
+   "busy_core": false,
+   "cpu_percent": 32.7,
+   "wall_percent": 32.9
+  },
+  {
+   "family": "openwakeword",
+   "model": "alexa",
+   "hop_ms": 240,
+   "threads": 1,
+   "busy_core": false,
+   "cpu_percent": 32.2,
+   "wall_percent": 32.4
+  },
+  {
+   "family": "precise",
+   "model": "hey_mycroft",
+   "hop_ms": 200,
+   "threads": 4,
+   "busy_core": false,
+   "cpu_percent": 13.4,
+   "wall_percent": 5.6
+  },
+  {
+   "family": "precise",
+   "model": "hey_mycroft",
+   "hop_ms": 200,
+   "threads": 1,
+   "busy_core": true,
+   "cpu_percent": 3.8,
+   "wall_percent": 3.8
+  },
+  {
+   "family": "precise",
+   "model": "hey_mycroft",
+   "hop_ms": 200,
+   "threads": 4,
+   "busy_core": true,
+   "cpu_percent": 1221.8,
+   "wall_percent": 412.5
+  },
+  {
+   "family": "microwakeword",
+   "model": "okay_nabu",
+   "hop_ms": 90,
+   "threads": 4,
+   "busy_core": false,
+   "cpu_percent": 40.7,
+   "wall_percent": 21.8
+  },
+  {
+   "family": "microwakeword",
+   "model": "okay_nabu",
+   "hop_ms": 90,
+   "threads": 1,
+   "busy_core": true,
+   "cpu_percent": 28.4,
+   "wall_percent": 28.5
+  },
+  {
+   "family": "microwakeword",
+   "model": "okay_nabu",
+   "hop_ms": 90,
+   "threads": 4,
+   "busy_core": true,
+   "cpu_percent": 674.0,
+   "wall_percent": 239.8
+  },
+  {
+   "family": "openwakeword",
+   "model": "alexa",
+   "hop_ms": 80,
+   "threads": 4,
+   "busy_core": false,
+   "cpu_percent": 63.3,
+   "wall_percent": 19.4
+  },
+  {
+   "family": "openwakeword",
+   "model": "alexa",
+   "hop_ms": 80,
+   "threads": 1,
+   "busy_core": true,
+   "cpu_percent": 33.2,
+   "wall_percent": 33.2
+  },
+  {
+   "family": "openwakeword",
+   "model": "alexa",
+   "hop_ms": 80,
+   "threads": 4,
+   "busy_core": true,
+   "cpu_percent": 1733.7,
+   "wall_percent": 587.2
+  }
+ ]
+}

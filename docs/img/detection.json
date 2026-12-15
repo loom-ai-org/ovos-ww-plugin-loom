@@ -1,0 +1,92 @@
+[
+ {
+  "label": "okay_nabu (microWakeWord)",
+  "synthetic": 48,
+  "recordings": null
+ },
+ {
+  "label": "alexa_v1 (microWakeWord)",
+  "synthetic": 57,
+  "recordings": 92
+ },
+ {
+  "label": "alexa (microWakeWord)",
+  "synthetic": 60,
+  "recordings": 97
+ },
+ {
+  "label": "hey_rhasspy (openWakeWord)",
+  "synthetic": 60,
+  "recordings": null
+ },
+ {
+  "label": "hey_mycroft (Precise)",
+  "synthetic": 65,
+  "recordings": 47
+ },
+ {
+  "label": "okay_computer (microWakeWord)",
+  "synthetic": 70,
+  "recordings": null
+ },
+ {
+  "label": "hey_peppa_pig (microWakeWord)",
+  "synthetic": 80,
+  "recordings": null
+ },
+ {
+  "label": "hey_mycroft (microWakeWord)",
+  "synthetic": 83,
+  "recordings": 59
+ },
+ {
+  "label": "okay_nabu_v1 (microWakeWord)",
+  "synthetic": 83,
+  "recordings": null
+ },
+ {
+  "label": "hey_mycroft (openWakeWord)",
+  "synthetic": 83,
+  "recordings": 42
+ },
+ {
+  "label": "hey_home_assistant (microWakeWord)",
+  "synthetic": 92,
+  "recordings": null
+ },
+ {
+  "label": "hey_jarvis (microWakeWord)",
+  "synthetic": 92,
+  "recordings": null
+ },
+ {
+  "label": "choo_choo_homie (microWakeWord)",
+  "synthetic": 95,
+  "recordings": null
+ },
+ {
+  "label": "alexa (openWakeWord)",
+  "synthetic": 95,
+  "recordings": 96
+ },
+ {
+  "label": "hey_jarvis (openWakeWord)",
+  "synthetic": 95,
+  "recordings": null
+ },
+ {
+  "label": "hey_jarvis_v1 (microWakeWord)",
+  "synthetic": 98,
+  "recordings": null
+ },
+ {
+  "label": "weather (openWakeWord)",
+  "synthetic": 98,
+  "recordings": null
+ },
+ {
+  "label": "timer (openWakeWord)",
+  "synthetic": 100,
+  "recordings": null
+ }
+]
