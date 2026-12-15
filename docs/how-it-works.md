@@ -26,7 +26,7 @@ The listener calls two methods:
 
 `reset()` clears the buffers, the flag and the trigger state.
 
-When the plugin loads, it runs each graph one time on silence. The first real score then has no extra delay. The buffers start with the features of silence, so the plugin can detect a word from the first second.
+When the plugin loads, it runs each graph one time on silence. The verifier of `hey_jarvis` is the one exception. The first real score then has no extra delay. The buffers start with the features of silence, so the plugin can detect a word from the first second.
 
 ## Precise
 
@@ -39,7 +39,7 @@ The plugin makes one frame for each 800 samples (50 ms), and keeps the last 29 f
 
 1. A threshold decoder spreads the probability over the range from 0 to 1. It uses the same formula as Mycroft Precise.
 2. A score above `1 - sensitivity` is active. An active score raises a counter, and an inactive score lowers it.
-3. The trigger fires when the counter reaches `updates`. It then ignores the next `lockout` updates.
+3. The trigger fires when the counter reaches `updates`. It then waits for `lockout` updates. An active score in that time starts the wait again, so one long wake word gives one detection.
 
 ```text
 updates = max(2, round((trigger_level + 1) * 50 / hop))
@@ -54,7 +54,7 @@ The trigger rule is the one of `ovos-ww-plugin-precise-onnx`, but the timing is 
 
 A microWakeWord model is one graph. It takes a fixed window of audio and contains the feature front end and the classifier. The window is 24160 to 32800 samples (1.5 to 2.1 s), and the plugin reads its length from the model.
 
-The original runs on a stream, one step at a time: 30 ms for a version 2 model and 20 ms for a version 1 model. The plugin scores the full last window at each hop instead, with the hop rounded to whole steps. It averages the last scores over the same time as the original:
+The original runs on a stream, one step at a time: 30 ms for a version 2 model and 20 ms for a version 1 model. The plugin scores the full last window at each hop instead, with the hop rounded to whole steps. It averages the last scores over about the same time as the original:
 
 ```text
 scores = max(1, round(sliding_window / steps_per_hop))

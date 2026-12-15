@@ -25,7 +25,7 @@ uv run --no-project pytest tests
 LOOM_WW_REAL=1 uv run --no-project pytest tests/test_real.py
 ```
 
-The clips in `tests/data` come from the Piper voice `en_US-libritts_r-medium`, with added room echo and noise.
+The clips in `tests/data` come from the Piper voice `en_US-libritts_r-medium`, with added noise.
 
 ## Benchmarks
 
@@ -41,6 +41,8 @@ python benchmarks/cpu.py benchmarks/results/cpu.json
 python benchmarks/evaluate.py clips loom_precise_hey_mycroft.json --config '{"family": "precise", "model": "hey_mycroft"}'
 python benchmarks/evaluate.py clips ref_precise_hey_mycroft.json --module ovos-ww-plugin-precise-onnx --config '{"sensitivity": 0.5}'
 ```
+
+`evaluate.py` makes the Precise results of both runtimes, with chunks of 2048 samples. The microWakeWord and openWakeWord results come from scripts outside this repository: the plugin with chunks of 1280 samples, and the original runtimes, TFLite and onnxruntime, on the same clips. `chunk_samples` in the result file records the chunk of each family.
 
 `benchmarks/summarize.py` counts the detections of a folder of these files, and writes `benchmarks/results/detection.json`. The clips are not in the repository, because they come from datasets with their own terms.
 

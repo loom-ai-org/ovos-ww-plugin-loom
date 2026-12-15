@@ -30,7 +30,7 @@ uv pip install --prerelease=allow ovos-ww-plugin-loom
 ```
 
 ```text
-Loaded the Wake Word hey_mycroft with module ovos-ww-plugin-loom
+Loading hotword: hey_mycroft with engine: <ovos_ww_plugin_loom.LoomWakeWord object at 0x7f...>
 ```
 
 ## Pages

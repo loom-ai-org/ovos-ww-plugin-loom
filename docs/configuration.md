@@ -80,7 +80,7 @@ A device without a network needs all the files of its family. This is a Precise 
 }
 ```
 
-A microWakeWord model that is not in the [model list](models.md) also needs its parameters. They are in the JSON manifest of the original model: `probability_cutoff` is `threshold`, and `sliding_window_size` is `sliding_window`. `step_ms` is `30` for a version 2 model and `20` for a version 1 model.
+A microWakeWord model that is not in the [model list](models.md) also needs its parameters. They are in the JSON manifest of the original model: `probability_cutoff` is `threshold`, and `sliding_window_size` (version 2) or `sliding_window_average_size` (version 1) is `sliding_window`. `step_ms` is `30` for a version 2 model and `20` for a version 1 model.
 
 ```json
 {

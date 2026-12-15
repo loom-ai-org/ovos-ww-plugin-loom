@@ -29,7 +29,7 @@ When no model detects you, examine the microphone first. Record a clip and run t
 | `microwakeword` | Raise `threshold`, up to `0.99`. |
 | `openwakeword` | Raise `threshold` to `0.6`, then `0.7`. |
 
-With `vad_pre_wake_enabled` set to `true` in `listener`, the listener runs the wake word only after the VAD hears speech. This also removes false detections that noise causes.
+Keep `vad_pre_wake_enabled` at `true` in `listener`, which is the default. The listener then runs the wake word only after the VAD hears speech, and noise causes fewer false detections.
 
 ## Use less CPU
 
@@ -42,42 +42,42 @@ With `vad_pre_wake_enabled` set to `true` in `listener`, the listener runs the w
 <!-- cpu:start -->
 Measured on a Raspberry Pi 4 Model B Rev 1.4 with loom-py-rt 1.0.0. `*` marks the default.
 
-| Family | `hop_ms` | `threads` | Another program uses one core | CPU load | Elapsed time for each second of audio |
-| :--- | ---: | ---: | :--- | ---: | ---: |
-| `precise` | 50 | 1 | no | 4.4 % | 44 ms |
-| `precise` | 100 | 1 | no | 3.7 % | 37 ms |
-| `precise` | 200* | 1 | no | 3.7 % | 37 ms |
-| `precise` | 400 | 1 | no | 3.3 % | 33 ms |
-| `microwakeword` | 30 | 1 | no | 81.3 % | 817 ms |
-| `microwakeword` | 60 | 1 | no | 41.4 % | 416 ms |
-| `microwakeword` | 90* | 1 | no | 28.2 % | 284 ms |
-| `microwakeword` | 180 | 1 | no | 13.8 % | 139 ms |
-| `openwakeword` | 80* | 1 | no | 33.0 % | 332 ms |
-| `openwakeword` | 160 | 1 | no | 32.7 % | 329 ms |
-| `openwakeword` | 240 | 1 | no | 32.2 % | 324 ms |
-| `precise` | 200 | 4 | no | 13.4 % | 56 ms |
-| `precise` | 200 | 1 | yes | 3.8 % | 38 ms |
-| `precise` | 200 | 4 | yes | 1221.8 % | 4125 ms |
-| `microwakeword` | 90 | 4 | no | 40.7 % | 218 ms |
-| `microwakeword` | 90 | 1 | yes | 28.4 % | 285 ms |
-| `microwakeword` | 90 | 4 | yes | 674.0 % | 2398 ms |
-| `openwakeword` | 80 | 4 | no | 63.3 % | 194 ms |
-| `openwakeword` | 80 | 1 | yes | 33.2 % | 332 ms |
-| `openwakeword` | 80 | 4 | yes | 1733.7 % | 5872 ms |
+| Family | Model | `hop_ms` | `threads` | Another program uses one core | CPU load | Elapsed time for each second of audio |
+| :--- | :--- | ---: | ---: | :--- | ---: | ---: |
+| `precise` | `hey_mycroft` | 50 | 1 | no | 4.4 % | 44 ms |
+| `precise` | `hey_mycroft` | 100 | 1 | no | 3.7 % | 37 ms |
+| `precise` | `hey_mycroft` | 200* | 1 | no | 3.7 % | 37 ms |
+| `precise` | `hey_mycroft` | 400 | 1 | no | 3.3 % | 33 ms |
+| `microwakeword` | `okay_nabu` | 30 | 1 | no | 81.3 % | 817 ms |
+| `microwakeword` | `okay_nabu` | 60 | 1 | no | 41.4 % | 416 ms |
+| `microwakeword` | `okay_nabu` | 90* | 1 | no | 28.2 % | 284 ms |
+| `microwakeword` | `okay_nabu` | 180 | 1 | no | 13.8 % | 139 ms |
+| `openwakeword` | `alexa` | 80* | 1 | no | 33.0 % | 332 ms |
+| `openwakeword` | `alexa` | 160 | 1 | no | 32.7 % | 329 ms |
+| `openwakeword` | `alexa` | 240 | 1 | no | 32.2 % | 324 ms |
+| `precise` | `hey_mycroft` | 200 | 4 | no | 13.4 % | 56 ms |
+| `precise` | `hey_mycroft` | 200 | 1 | yes | 3.8 % | 38 ms |
+| `precise` | `hey_mycroft` | 200 | 4 | yes | 1221.8 % | 4125 ms |
+| `microwakeword` | `okay_nabu` | 90 | 4 | no | 40.7 % | 218 ms |
+| `microwakeword` | `okay_nabu` | 90 | 1 | yes | 28.4 % | 285 ms |
+| `microwakeword` | `okay_nabu` | 90 | 4 | yes | 674.0 % | 2398 ms |
+| `openwakeword` | `alexa` | 80 | 4 | no | 63.3 % | 194 ms |
+| `openwakeword` | `alexa` | 80 | 1 | yes | 33.2 % | 332 ms |
+| `openwakeword` | `alexa` | 80 | 4 | yes | 1733.7 % | 5872 ms |
 <!-- cpu:end -->
 
 1. Select `precise` when the phrase permits it. It has the lowest load, because it computes one small frame for each 50 ms and reuses the older frames.
-2. Raise `hop_ms`. The plugin then makes fewer scores. The detection comes later, by up to one hop. For microWakeWord the load falls in proportion, because each score computes a full window. For Precise and openWakeWord the load stays almost the same, because the feature graphs run for all the audio.
+2. Raise `hop_ms`. The plugin then makes fewer scores. The detection comes later, by up to one hop. For Precise it also changes the trigger: a larger `hop_ms` detects fewer words, and a smaller one gives many more false detections. Compare on your own audio before you change it. For microWakeWord the load falls in proportion, because each score computes a full window. For Precise and openWakeWord the load stays almost the same, because the feature graphs run for all the audio.
 3. Keep `threads` at `1`. With `4` threads the result is the same and the CPU load is higher. When another program uses one of the cores, the threads wait for each other, and the plugin becomes slower than real time.
 
-`vad_pre_wake_enabled` also helps, because the wake word does not run in silence.
+The default `vad_pre_wake_enabled` also helps, because the wake word does not run in silence.
 
 ## hop_ms and the trigger
 
 `hop_ms` changes how many scores a detection needs:
 
 - **Precise:** `trigger_level` and the lockout count steps of 50 ms. The plugin converts them to hops, with a minimum of 2 active scores, so one wrong score cannot cause a detection. At the default `hop_ms` of `200`, each `trigger_level` from `0` to `9` gives 2 active scores, `10` to `12` give 3, and `13` gives 4.
-- **microWakeWord:** the average covers the same time at each `hop_ms`. The default of `90` needs 2 scores. With `140` or more, one score is sufficient for a detection, so a wrong score has more effect.
+- **microWakeWord:** the average covers about the same time at each `hop_ms`. The default of `90` needs 2 scores. From `105` for a version 2 model, or `131` for a version 1 model, one score is sufficient for a detection, so a wrong score has more effect.
 - **openWakeWord:** one score at or above `threshold` is a detection.
 
 ---

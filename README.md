@@ -34,19 +34,19 @@ Put this in `~/.config/mycroft/mycroft.conf` and restart the listener. `hotwords
 }
 ```
 
-The log of the listener shows the plugin:
+The log of the listener shows the plugin, with no `Failed to load hotword` line after it:
 
 ```text
-Loaded the Wake Word hey_mycroft with module ovos-ww-plugin-loom
+Loading hotword: hey_mycroft with engine: <ovos_ww_plugin_loom.LoomWakeWord object at 0x7f...>
 ```
 
 ## Choose a model
 
 | Family | Wake words | Use it when |
 | :--- | :--- | :--- |
-| `precise` (default) | hey mycroft, marvin, sheila and 4 more | the CPU is small, for example a Raspberry Pi Zero |
+| `precise` (default) | hey mycroft, marvin, sheila and 3 more | the CPU is small, for example a Raspberry Pi Zero |
 | `openwakeword` | alexa, hey jarvis, hey mycroft, hey rhasspy, timer, weather | you want one of these words and the licence permits your use |
-| `microwakeword` | okay nabu, hey jarvis, alexa, hey home assistant and 7 more | you want a word that the other families do not have |
+| `microwakeword` | okay nabu, hey jarvis, alexa, hey home assistant and 4 more | you want a word that the other families do not have |
 
 [Models](docs/models.md) has the full list, the measured detection rates and the licences.
 

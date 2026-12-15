@@ -178,7 +178,7 @@ class MicroWakeWordFamily:
     and averages the last `sliding_window` step scores. The plugin scores every
     `hop_ms`, rounded to whole steps, and averages the last
     round(sliding_window / steps_per_hop) scores (at least 1), which spans the
-    same time. It fires when a full average is at least the cutoff.
+    about the same time. It fires when a full average is at least the cutoff.
     """
 
     repo_prefix = "microwakeword"

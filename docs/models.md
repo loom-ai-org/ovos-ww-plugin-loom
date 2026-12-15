@@ -53,9 +53,9 @@ The names that end in `_v1` are the first generation of microWakeWord models. Th
 
 How to read the numbers:
 
-- **Synthetic clips:** 60 clips for each phrase, from 20 English Piper voices at 3 speeds. The clips have added room echo and noise.
+- **Synthetic clips:** 60 clips for each phrase, from 20 English Piper voices at 3 speeds. The clips have added noise, and 60 % of them also have room echo.
 - **Real recordings:** 104 clips of "alexa" from the Picovoice wake word benchmark, and 300 clips of "hey mycroft" that Mycroft users recorded. Many of the "hey mycroft" clips are old and noisy. The other phrases have no real recordings in this test.
-- **False detections:** the count on clips without the wake word: read English speech, words, and noise. The minutes are too few to give a rate for each day. Use them to find a model that is clearly worse than the others.
+- **False detections:** the count on clips without the wake word: read English speech, single words, noise, and recordings of other wake words ("smart mirror", "snowboy" and "view glass"). The minutes are too few to give a rate for each day. Use them to find a model that is clearly worse than the others.
 - The second row of Precise `hey_mycroft` has `trigger_level` at `10`. Its results are near those of the original plugin. See [Tuning](tuning.md#the-plugin-detects-words-that-nobody-said).
 - The models without a row have no test clips.
 

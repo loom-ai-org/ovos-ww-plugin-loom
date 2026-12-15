@@ -47,10 +47,10 @@ uv pip install --prerelease=allow ovos-ww-plugin-loom
    ```
 
 3. Restart the listener. On its first start the plugin downloads the model, so the device needs a network connection.
-4. Look for this line in the log of the listener:
+4. Look for this line in the log of the listener. No `Failed to load hotword` line must come after it.
 
    ```text
-   Loaded the Wake Word hey_mycroft with module ovos-ww-plugin-loom
+   Loading hotword: hey_mycroft with engine: <ovos_ww_plugin_loom.LoomWakeWord object at 0x7f...>
    ```
 
 ## Use another wake word
@@ -104,14 +104,14 @@ wake word at 2.05 s
 
 ## When the plugin does not load
 
-The log shows `Failed to load hotword`, and the reason follows. The default `hey_mycroft` configuration has a `fallback_ww`, so the listener can continue with another plugin. Check that the `Loaded the Wake Word` line names `ovos-ww-plugin-loom`.
+The log shows `Failed to load hotword`, and the reason follows. The default `hey_mycroft` configuration has a `fallback_ww`, so the listener can continue with another plugin. The line `Loaded the Wake Word ... with module ovos-ww-plugin-loom` comes before the plugin starts, so it does not show that the plugin works. Look for the `Loading hotword` line of step 4.
 
 | Message | Cause and fix |
 | :--- | :--- |
 | `unknown precise model '...'` | The model is not in the family. The message lists the names that are. |
 | `the microWakeWord file '...' needs the settings ...` | A local file has no known parameters. See [local files](configuration.md#local-model-files). |
 | `URLError` or `HTTPError` | The download failed. Connect the device for the first start, or use [local files](configuration.md#local-model-files). |
-| `No module named 'loom'` | The runtime is not installed. On armv6l, use [its wheel](#raspberry-pi-zero-armv6l). |
+| `Wake Word hey_mycroft with module ovos-ww-plugin-loom failed to load` | The runtime `loom-py-rt` is not installed. On armv6l, use [its wheel](#raspberry-pi-zero-armv6l). |
 
 ---
 [Home](index.md) · [Models →](models.md)

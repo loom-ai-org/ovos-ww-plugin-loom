@@ -23,11 +23,11 @@ def alt_text():
 
 def cpu_table():
     lines = [f"Measured on a {RESULT['machine']} with loom-py-rt {RESULT['loom-py-rt']}. `*` marks the default.", "",
-             "| Family | `hop_ms` | `threads` | Another program uses one core | CPU load | Elapsed time for each second of audio |",
-             "| :--- | ---: | ---: | :--- | ---: | ---: |"]
+             "| Family | Model | `hop_ms` | `threads` | Another program uses one core | CPU load | Elapsed time for each second of audio |",
+             "| :--- | :--- | ---: | ---: | :--- | ---: | ---: |"]
     for r in ROWS:
         default = "*" if r["hop_ms"] == FAMILIES[r["family"]].default_hop_ms and r["threads"] == 1 and not r["busy_core"] else ""
-        lines.append(f"| `{r['family']}` | {r['hop_ms']}{default} | {r['threads']} | {'yes' if r['busy_core'] else 'no'} | {r['cpu_percent']} % "
+        lines.append(f"| `{r['family']}` | `{r['model']}` | {r['hop_ms']}{default} | {r['threads']} | {'yes' if r['busy_core'] else 'no'} | {r['cpu_percent']} % "
                      f"| {round(10 * r['wall_percent'])} ms |")
     return "\n".join(lines)
 

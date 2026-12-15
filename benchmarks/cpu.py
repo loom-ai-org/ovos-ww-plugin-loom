@@ -1,6 +1,6 @@
 """Measure the CPU load of each model family at several `hop_ms` values and write it as JSON.
 
-    python benchmarks/cpu.py benchmarks/results/cpu-<machine>.json
+    python benchmarks/cpu.py benchmarks/results/cpu.json
 
 cpu_percent is the CPU time of the process divided by the length of the audio: 100 is one full core.
 wall_percent is the elapsed time divided by the length of the audio: above 100 the plugin falls behind.
