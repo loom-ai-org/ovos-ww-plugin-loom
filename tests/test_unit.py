@@ -361,6 +361,8 @@ def test_micro_local_file_needs_its_parameters(monkeypatch):
         plugin.LoomWakeWord("x", config)
     ww = plugin.LoomWakeWord("x", {**config, "step_ms": 20, "sliding_window": 8, "threshold": 0.7, "hop_ms": 40})
     assert (ww.family.hop, ww.family.average, ww.family.threshold) == (640, 4, 0.7)
+    ww = plugin.LoomWakeWord("x", {**config, "step_ms": "20", "sliding_window": 8.0, "threshold": "0.7", "hop_ms": 40})
+    assert (ww.family.hop, ww.family.average, ww.family.threshold) == (640, 4, 0.7)
 
 
 def test_micro_found_once_then_cleared(monkeypatch):

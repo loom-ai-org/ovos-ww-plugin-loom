@@ -38,8 +38,8 @@ def load_model(path, device: str, threads: int):
     """Load a model that computes on `threads` CPU threads.
 
     loom reads LOOM_N_THREADS when it opens a model and keeps the value for that model,
-    so the other loom models of the process keep their own count. Its default is every
-    core. These graphs take less than a millisecond, and threads that wait for a busy
+    unless the model has a recurrent sweep, after which loom reads the variable again.
+    The graphs of this plugin have none. loom's default is every core. These graphs take less than a millisecond, and threads that wait for a busy
     core make them slower than real time.
     """
     previous = os.environ.get("LOOM_N_THREADS")

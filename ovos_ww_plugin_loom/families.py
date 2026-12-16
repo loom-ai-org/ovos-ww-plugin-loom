@@ -177,7 +177,7 @@ class MicroWakeWordFamily:
     [not-wake, wake]. The original runs one step every 20 ms (v1) or 30 ms (v2)
     and averages the last `sliding_window` step scores. The plugin scores every
     `hop_ms`, rounded to whole steps, and averages the last
-    round(sliding_window / steps_per_hop) scores (at least 1), which spans the
+    round(sliding_window / steps_per_hop) scores (at least 1), which spans
     about the same time. It fires when a full average is at least the cutoff.
     """
 
@@ -200,6 +200,7 @@ class MicroWakeWordFamily:
         cutoff = config.get("threshold", cutoff)
         if None in (step_ms, window, cutoff):
             raise ValueError(f"the microWakeWord file {name!r} needs the settings step_ms, sliding_window and threshold")
+        step_ms, window = int(step_ms), int(window)
         self.window = input_size(self.model)
         step = step_ms * SAMPLE_RATE // 1000
         steps = min(max(1, round(hop_ms / step_ms)), self.window // step)  # no gap between two windows
